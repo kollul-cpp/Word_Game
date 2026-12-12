@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game | Arcade Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Screen 1: Welcome & Rules -->
+        <!-- Screen 1: Welcome & Rules -->
+        <div id="welcome-screen" class="screen active">
+            <div class="badge">ARCADE EDITION</div>
+            <h1 class="glow-title">WELCOME TO THE<br><span>NUMBER GUESSING</span> GAME</h1>
+            
+            <div class="rules-box">
+                <h3>HOW TO PLAY</h3>
+                <ul>
+                    <li><span>01</span> The computer will choose a number between 1 to 100.</li>
+                    <li><span>02</span> And you have to guess the number correctly.</li>
+                </ul>
+            </div>
+
+            <button id="start-btn" class="neon-btn">ENTER GAME ▶</button>
+        </div>
+
+        <!-- Screen 2: Computer Choosing Animation -->
+        <div id="loading-screen" class="screen">
+            <div class="scanner"></div>
+            <h2 class="pulse-text">Computer is choosing a number<span id="dots">...</span></h2>
+            <p class="sub-text">Encrypting secret value [1 - 100]</p>
+        </div>
+
+        <!-- Screen 3: Main Gameplay -->
+        <div id="play-screen" class="screen">
+            <div class="status-banner" id="status-banner">
+                🤖 Computer has chosen a number! It's your turn to guess it.
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="label">ATTEMPTS</span>
+                    <span class="value" id="attempt-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">RANGE</span>
+                    <span class="value" id="range-hint">1 - 100</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="guess-input" placeholder="?" min="1" max="100" autocomplete="off">
+                <button id="guess-btn" class="neon-btn">GUESS</button>
+            </div>
+
+            <div id="feedback-box" class="feedback neutral">
+                Waiting for your first move...
+            </div>
+
+            <div class="history-section">
+                <span class="history-label">Previous Guesses:</span>
+                <div id="guess-history" class="history-chips"></div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Victory Screen -->
+        <div id="win-screen" class="screen">
+            <div class="trophy">🏆</div>
+            <h1 class="win-title">SYSTEM CRACKED!</h1>
+            <p class="win-msg">You guessed the secret number!</p>
+            
+            <div class="result-card">
+                <div>Secret Number: <strong id="final-number">0</strong></div>
+                <div>Total Attempts: <strong id="final-attempts">0</strong></div>
+            </div>
+
+            <button id="play-again-btn" class="neon-btn">PLAY AGAIN ↻</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
